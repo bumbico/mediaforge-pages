@@ -9,11 +9,12 @@
 <body>
 <nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
 <h1>Privacy Policy</h1>
-<p>Last updated: 19 December 2026</p>
+<p>Last updated: 19 December 2026 (statistics added)</p>
 
 <h2>Summary</h2>
 <p>MediaForge runs on its operator's own computer. The TikTok data it uses stays on that computer and is used only
-to upload drafts the operator has approved. Nothing is sold or shared with anyone.</p>
+to upload drafts the operator has approved and to show the operator how the account's videos perform. Nothing is
+sold or shared with anyone.</p>
 
 <h2>What MediaForge receives from TikTok</h2>
 <ul>
@@ -21,17 +22,25 @@ to upload drafts the operator has approved. Nothing is sold or shared with anyon
   avatar address, so the operator can see which account a video is going to.</li>
   <li><strong>Access and refresh tokens</strong> that let MediaForge upload drafts (scope
   <code>video.upload</code>).</li>
-  <li>The <strong>status of each upload</strong> (for example "in inbox" or "posted").</li>
+  <li>The <strong>status of each upload</strong> (for example "in inbox" or "posted") and, once posted, the public
+  post's ID.</li>
+  <li><strong>Account statistics</strong> (scope <code>user.info.stats</code>): follower, following and like counts
+  and the number of videos.</li>
+  <li><strong>Public videos</strong> (scope <code>video.list</code>): each public video's ID, title, link, posting
+  time, length, and view, like, comment and share counts. These are saved every few hours so the operator can see
+  growth over time.</li>
 </ul>
-<p>MediaForge does not read your videos, followers, messages, contacts or analytics.</p>
+<p>MediaForge does not read messages, contacts, private videos, the video files themselves, or any other account's
+data.</p>
 
 <h2>How it is stored</h2>
 <p>Everything is stored in a database on the operator's computer. Tokens are encrypted (Fernet: AES with an HMAC)
 with a key kept only in that computer's configuration, are never displayed, and are never written to logs.</p>
 
 <h2>What it is used for</h2>
-<p>Only to upload videos the operator has approved to the operator's own TikTok inbox as drafts and to show their
-status. MediaForge has no advertising, analytics trackers or third-party sharing.</p>
+<p>Only to upload videos the operator has approved to the operator's own TikTok inbox as drafts, to show their
+status, and to show the operator statistics about the operator's own account. MediaForge has no advertising,
+tracking of viewers, or third-party sharing.</p>
 
 <h2>This website</h2>
 <p>This site is static pages on GitHub Pages. The login relay page (<code>callback.html</code>) only forwards
@@ -42,7 +51,7 @@ GitHub may keep standard server logs; see
 <h2>Keeping and deleting data</h2>
 <p>Disconnecting an account in MediaForge's Channels page revokes access at TikTok and deletes its tokens at once.
 You can also remove access in TikTok (Settings → Security and permissions → Apps and services). The record of which
-videos were sent is kept until the operator deletes the project.</p>
+videos were sent, and the saved statistics, are kept until the operator deletes them.</p>
 
 <h2>Children</h2>
 <p>MediaForge is not directed at children and is used only by its operator.</p>
