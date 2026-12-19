@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Returning to MediaForge…</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 4rem auto; padding: 0 1rem; color: #222; }
+  code { background: #f2f2f2; padding: 0 .25rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Returning to MediaForge…</h1>
+<p id="msg">If nothing happens, make sure MediaForge is running on this computer, then start again from its Channels page.</p>
+<script>
+// TikTok redirects here (an HTTPS address is required). This page only forwards the login result to the
+// MediaForge dashboard running on the same computer: it sends nothing anywhere else and stores nothing.
+// The dashboard's port travels inside `state` (".l3101" = localhost:3101, ".i3101" = 127.0.0.1:3101), and only
+// those two loopback hosts are allowed, so this page cannot be used to redirect anywhere else.
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var state = q.get("state") || "";
+  var m = /^[A-Za-z0-9_-]{20,60}\.([li])(\d{2,5})$/.exec(state);
+  var port = m ? Number(m[2]) : 0;
+  if (!m || port < 1 || port > 65535) {
+    document.getElementById("msg").textContent =
+      "This link is not a MediaForge login. Start again from the Channels page in MediaForge.";
+    return;
+  }
+  var host = m[1] === "l" ? "localhost" : "127.0.0.1";
+  var out = new URLSearchParams();
+  ["code", "state", "scopes", "error", "error_description"].forEach(function (k) {
+    var v = q.get(k);
+    if (v !== null) out.set(k, v);
+  });
+  window.location.replace("http://" + host + ":" + port + "/channels/tiktok/callback?" + out.toString());
+})();
+</script>
+</body>
+</html>
